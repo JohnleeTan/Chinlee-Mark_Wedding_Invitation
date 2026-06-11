@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <audio id="bg-music" src="song/song.mp3" loop preload="auto" autoplay muted playsinline></audio>
+    <button id="music-toggle" class="music-btn" aria-label="Toggle music">♪</button>
     <!-- Image Carousel -->
     <div class="carousel-container">
         <div class="carousel-wrapper">
@@ -107,6 +109,71 @@
                 changeSlide(1);
             }
         });
+
+        // Background music: attempt autoplay and provide toggle fallback
+        (function() {
+            const audio = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-toggle');
+
+            if (!audio || !musicBtn) return;
+
+            // update total slides dynamically
+            const total = document.getElementsByClassName('carousel-slide').length;
+            const totalEl = document.getElementById('total-slides');
+            if (totalEl) totalEl.textContent = total;
+
+            audio.volume = 0.7;
+
+            function setPlayingState(playing) {
+                if (playing) {
+                    musicBtn.classList.add('playing');
+                    musicBtn.textContent = '♪';
+                } else {
+                    musicBtn.classList.remove('playing');
+                    musicBtn.textContent = '▶';
+                }
+            }
+
+            function tryPlay() {
+                // Best-effort: attempt muted autoplay first (muted autoplay is allowed on many browsers)
+                audio.muted = true;
+                audio.play().then(() => {
+                    // Autoplay succeeded while muted — unmute after small delay
+                    setPlayingState(true);
+                    setTimeout(() => {
+                        audio.muted = false;
+                        audio.volume = 0.7;
+                    }, 500);
+                }).catch(() => {
+                    // Muted autoplay failed; try a non-muted play (may still be blocked)
+                    audio.muted = false;
+                    audio.play().then(() => {
+                        setPlayingState(true);
+                    }).catch(() => {
+                        // Autoplay blocked — show play icon for user
+                        setPlayingState(false);
+                    });
+                });
+            }
+
+            // Try autoplay immediately and on load
+            tryPlay();
+            window.addEventListener('load', function() {
+                tryPlay();
+            });
+
+            // Toggle on button click
+            musicBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (audio.paused) {
+                    audio.play();
+                    setPlayingState(true);
+                } else {
+                    audio.pause();
+                    setPlayingState(false);
+                }
+            });
+        })();
     </script>
 </body>
 </html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Wedding Invitation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Image Carousel -->
+    <div class="carousel-container">
+        <div class="carousel-wrapper">
+            <!-- Top Decoration -->
+            <div class="decoration decoration-top">
+                <div class="decoration-line"></div>
+                <div class="decoration-ornament">💍</div>
+                <div class="decoration-line"></div>
+            </div>
+
+            <div class="carousel">
+                <div class="carousel-slide">
+                    <img src="img/1.jpeg" alt="Invitation Page 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/2.jpeg" alt="Invitation Page 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/3.jpeg" alt="Invitation Page 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/4.jpeg" alt="Invitation Page 4">
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+            <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+
+            <!-- Slide Indicators -->
+            <div class="carousel-indicators">
+                <span class="indicator" onclick="currentSlide(1)"></span>
+                <span class="indicator" onclick="currentSlide(2)"></span>
+                <span class="indicator" onclick="currentSlide(3)"></span>
+                <span class="indicator" onclick="currentSlide(4)"></span>
+            </div>
+
+            <!-- Slide Counter -->
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">4</span>
+            </div>
+
+            <!-- Clickable Navigation Areas -->
+            <div class="nav-area nav-area-left" onclick="changeSlide(-1)"></div>
+            <div class="nav-area nav-area-right" onclick="changeSlide(1)"></div>
+
+            <!-- Bottom Decoration -->
+            <div class="decoration decoration-bottom">
+                <div class="decoration-line"></div>
+                <div class="decoration-ornament">💍</div>
+                <div class="decoration-line"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        let slideIndex = 1;
+        showSlide(slideIndex);
+
+        function changeSlide(n) {
+            showSlide(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlide(slideIndex = n);
+        }
+
+        function showSlide(n) {
+            let slides = document.getElementsByClassName("carousel-slide");
+            let indicators = document.getElementsByClassName("indicator");
+
+            if (n > slides.length) {
+                slideIndex = 1;
+            }
+            if (n < 1) {
+                slideIndex = slides.length;
+            }
+
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (let i = 0; i < indicators.length; i++) {
+                indicators[i].classList.remove("active");
+            }
+
+            slides[slideIndex - 1].style.display = "block";
+            indicators[slideIndex - 1].classList.add("active");
+            document.getElementById("current-slide").textContent = slideIndex;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+    </script>
+</body>
+</html>
